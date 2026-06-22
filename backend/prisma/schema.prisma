@@ -1,0 +1,170 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    String              @id @default(uuid())
+  username              String              @unique
+  slug                  String              @unique
+  displayName           String?
+  displayNameLastChanged DateTime?
+  email                 String              @unique
+  passwordHash          String
+  avatar                String?
+  hasCustomAvatar       Boolean             @default(false)
+  role                  String              @default("USER") // USER, ADMIN
+  status                String              @default("ACTIVE") // ACTIVE, BANNED, SUSPENDED
+  emailVerified         Boolean             @default(false)
+  
+  // Email verification
+  emailVerificationCode String?
+  emailVerificationExpires DateTime?
+  
+  // Password reset
+  passwordResetCode     String?
+  passwordResetExpires  DateTime?
+  
+  // Profile settings
+  isProfilePublic       Boolean             @default(true)
+  
+  subscriptionStatus    String              @default("FREE")
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  lastActiveAt          DateTime?
+  
+  calculations          Calculation[]
+  favorites             Favorite[]
+  sessions              Session[]
+  
+  @@index([email])
+  @@index([username])
+  @@index([slug])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  ipAddress String?
+  userAgent String?
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Calculation {
+  id        String   @id @default(uuid())
+  userId    String
+  toolType  String
+  toolName  String
+  inputs    String   // JSON as string
+  results   String   // JSON as string
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, createdAt])
+  @@map("calculations")
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  toolId    String
+  toolName  String
+  category  String
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, toolId])
+  @@index([userId])
+  @@map("favorites")
+}
+
+model AdminLog {
+  id        String   @id @default(uuid())
+  adminId   String
+  action    String
+  targetId  String?
+  details   String?  // JSON as string
+  createdAt DateTime @default(now())
+  
+  @@index([adminId, createdAt])
+  @@map("admin_logs")
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  description String
+  icon        String   // emoji or icon name
+  color       String   // Tailwind color class
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  tools       Tool[]
+  
+  @@index([slug])
+  @@index([order])
+  @@map("categories")
+}
+
+model Tool {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  description String
+  icon        String   // emoji or icon name
+  path        String
+  categoryId  String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  
+  @@index([categoryId])
+  @@index([slug])
+  @@index([order])
+  @@map("tools")
+}
+
+model Transaction {
+  id                String   @id @default(uuid())
+  userId            String?
+  paymentId         String   @unique
+  tempPaymentId     String?  @unique
+  amount            Float
+  currency          String   @default("RUB")
+  status            String   // pending, succeeded, canceled
+  subscriptionType  String   // PREMIUM, PRO
+  description       String?
+  isTestMode        Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("transactions")
+}
