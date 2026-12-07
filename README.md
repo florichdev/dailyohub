@@ -2,12 +2,14 @@
 
 **Веб-платформа с каталогом онлайн-инструментов: калькуляторы, конвертеры, таймеры и справочники**
 
-[![React](https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev)
-[![Express](https://img.shields.io/badge/Express-4-000000.svg?logo=express&logoColor=white)](https://expressjs.com)
-[![Prisma](https://img.shields.io/badge/Prisma-5-2D3748.svg?logo=prisma&logoColor=white)](https://www.prisma.io)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=white&style=flat-square)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg?logo=typescript&logoColor=white&style=flat-square)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF.svg?logo=vite&logoColor=white&style=flat-square)](https://vitejs.dev)
+[![Express](https://img.shields.io/badge/Express-4-000000.svg?logo=express&logoColor=white&style=flat-square)](https://expressjs.com)
+[![Prisma](https://img.shields.io/badge/Prisma-5-2D3748.svg?logo=prisma&logoColor=white&style=flat-square)](https://www.prisma.io)
+[![License](https://img.shields.io/badge/License-MIT-18181B?style=flat-square)](LICENSE)
+
+> **English Summary:** Diploma fullstack web platform featuring an online tools catalog (calculators, converters, timers, references) built with React, Express, Prisma, and SQLite.
 
 ## ✨ Основные возможности
 
